@@ -4,7 +4,7 @@
 
 한국의 **소비자심리지수(CCSI)가 실제 소매판매 변화보다 먼저 움직이는지** 탐색하는 시계열 데이터 분석 프로젝트입니다. 공식 경제통계를 수집하여 PostgreSQL에 저장하고, SQL·Python으로 정제, 연결, 분석하는 과정을 날짜별로 기록합니다.
 
-> **현재 상태 (2026-12-14):** 사용자 확인 기준으로 PostgreSQL DB 생성·연결, 6개 테이블 생성, `calendar_month` 383행 적재, SQL 조회, GitHub 첫 push를 완료했습니다. Excel 5종의 실제 DB 적재는 다음 실습입니다.
+> **현재 상태 (2026-12-14):** 사용자 확인 기준으로 PostgreSQL 6개 테이블 생성, `calendar_month` 383행 및 공식 Excel 5종 데이터 적재, SQL 행 수·결측·JOIN 검증, 전처리·적재 코드 커밋을 완료했습니다. 다음은 월별 통합 VIEW 작성과 시차 탐색입니다.
 
 ## 연구 질문
 
@@ -16,7 +16,7 @@
 
 - **DBMS:** PostgreSQL
 - **SQL 도구:** DBeaver
-- **분석:** Python, pandas (예정)
+- **분석:** Python, pandas
 - **개발 및 버전관리:** VSCode, Git, GitHub
 
 ## 데이터
@@ -52,9 +52,10 @@
 - [x] `consumer_economy_db` 생성 및 연결 (사용자 확인)
 - [x] SQL 테이블 6개 생성 및 조회 (사용자 확인)
 - [x] `calendar_month` 383행 적재 (사용자 확인)
-- [ ] Excel 전처리
-- [ ] PostgreSQL 데이터 적재 및 무결성 검증
-- [ ] SQL EDA와 JOIN
+- [x] Excel 5종 전처리 (사용자 확인)
+- [x] PostgreSQL 5종 데이터 적재 및 행 수·결측·JOIN 검증 (사용자 확인)
+- [x] 전처리·적재 Python 코드 GitHub 커밋 (사용자 확인 및 파일 존재 확인)
+- [ ] 월별 통합 VIEW 실행·검증
 - [ ] 시차 분석 및 결과 해석
 
 ## 학습 기록 (실제 날짜 기준)
@@ -62,13 +63,14 @@
 | 날짜 | 주제 | 진행 상황 |
 |---|---|---|
 | [2026-12-14](docs/2026-12-14_postgresql_setup.md) | DB 생성·연결, 6개 테이블 생성, 383개월 날짜 적재, GitHub 연결 | 완료(사용자 확인) |
-| [2026-12-14](docs/2026-12-14_excel_etl.md) | Excel 5종 ETL, SQL 적재·검증 실습 | 실습 준비·검증 완료 / 로컬 적재 진행 전 |
+| [2026-12-14](docs/2026-12-14_excel_etl.md) | Excel 5종 ETL, SQL 적재·검증 실습 | 완료 (사용자 확인) |
+| [2026-12-14](docs/2026-12-14_monthly_join.md) | 월별 통합 VIEW와 CCSI 0~6개월 시차 분석 | 학습 코드 작성 / 로컬 실행 대기 |
 
 새로운 학습 내용은 `docs/YYYY-MM-DD_주제.md` 형식으로 추가합니다. 같은 날의 후속 학습은 해당 날짜 문서를 갱신합니다.
 
 ## 다음 실습
 
-Python의 `pandas`로 Excel 5종을 파일별로 정제하고, `SQLAlchemy`로 이미 생성된 PostgreSQL 테이블에 순서대로 적재한 뒤 SQL로 행 수와 결측값을 검증합니다.
+먼저 [sql/03_create_monthly_view.sql](sql/03_create_monthly_view.sql)을 DBeaver에서 실행하고 [sql/04_validate_monthly_view.sql](sql/04_validate_monthly_view.sql)로 행 수·날짜·중복·NULL을 확인한 뒤, `python scripts/analyze_monthly.py`로 CCSI의 시차별 상관계수를 탐색합니다.
 
 ## 데이터 및 보안
 
