@@ -10,9 +10,10 @@
 | 수집한 공식 경제통계 5종을 프로젝트에 정리 | 완료 | 저장소 `data/` 폴더의 Excel 5개 확인 |
 | 테이블 정의 SQL 작성 | 파일 작성 완료 | `sql/01_create_tables.sql` 존재 |
 | 데이터베이스 생성 시도 | 기존 DB가 있다는 오류 확인 | `SQL Error [42P04]` |
-| 현재 DB 연결 확인 | 확인 전 | `SELECT current_database();` 결과 미확인 |
-| `CREATE TABLE` SQL 실행 | 확인 전 | 파일 존재만 확인됨 |
-| Excel 전처리 및 PostgreSQL 적재 | 확인 전 | 실행 결과·행 수 미확인 |
+| 현재 DB 연결 확인 | 완료 (사용자 확인) | `consumer_economy_db` 연결 완료 보고 |
+| `CREATE TABLE` SQL 실행 | 완료 (사용자 확인) | 6개 테이블 생성 및 조회 완료 보고 |
+| `calendar_month` 날짜 적재 | 완료 (사용자 확인) | 383행 적재 및 SELECT 확인 보고 |
+| Excel 전처리 및 PostgreSQL 적재 | 진행 예정 | 이번 단계에서 파일별로 실행 |
 | 로컬 Git 저장소 연결과 GitHub 업로드 | 완료 | `main -> main`, `origin/main` 추적 |
 
 ## 1. PostgreSQL에서 만난 오류
@@ -32,13 +33,13 @@ database "consumer_economy_db" already exists
 
 **이해한 내용:** 같은 이름의 데이터베이스가 이미 존재한다. 새로 만드는 것(`CREATE DATABASE`)과 기존 데이터베이스에 접속하는 것은 별개의 작업이다. 기존 DB를 삭제하거나 재생성할 필요가 없다.
 
-**다음 확인:** DBeaver에서 `consumer_economy_db`에 연결한 SQL 편집기를 연 뒤 다음 명령어를 실행한다.
+**이후 확인됨 (사용자 보고):** DBeaver에서 `consumer_economy_db`에 연결하고 다음 SQL과 관련 확인 작업을 완료했다.
 
 ```sql
 SELECT current_database();
 ```
 
-예상 출력은 `consumer_economy_db`이지만, 실제 출력은 아직 기록하지 않았다.
+사용자가 연결과 SELECT 확인을 완료했다고 보고했다. 실제 쿼리 결과 스크린샷은 문서에 첨부되지 않았다.
 
 ## 2. Git 명령어를 실행하면서 배운 점
 
@@ -89,7 +90,7 @@ branch 'main' set up to track 'origin/main'.
 | `loan_rates` | 예금은행 가계대출금리 | `month_date` |
 | `unemployment_rates` | 성별·연령별 실업률 | `month_date, age_group, gender` |
 
-**주의:** SQL 파일이 저장소에 있다는 사실만으로 실제 PostgreSQL에 테이블이 만들어졌다고 볼 수 없다. DBeaver에서 실행하고 `information_schema.tables` 조회로 검증해야 한다.
+**실습 진행:** 사용자는 SQL 파일을 DBeaver에서 실행하여 6개 테이블을 생성하고 SELECT로 확인했다고 보고했다. 또한 `calendar_month`에 383행을 적재했다.
 
 ## 4. 다음 실습에서 확인할 SQL
 
@@ -114,8 +115,10 @@ SELECT COUNT(*) FROM calendar_month;
 
 ## 다음 단계 체크리스트
 
-- [ ] `consumer_economy_db` 연결과 `SELECT current_database();` 결과 확인
-- [ ] `sql/01_create_tables.sql` 실행
-- [ ] 테이블 6개가 생성되었는지 SQL로 검증
-- [ ] `calendar_month`에 월별 기준 날짜 적재
-- [ ] Excel 5개 구조에 맞춘 전처리 및 적재 스크립트 작성
+- [x] `consumer_economy_db` 연결과 SELECT 확인 (사용자 보고)
+- [x] `sql/01_create_tables.sql` 실행 (사용자 보고)
+- [x] 테이블 6개 생성 및 조회 (사용자 보고)
+- [x] `calendar_month`에 383개 월별 날짜 적재 (사용자 보고)
+- [ ] Excel 5개 구조에 맞춘 전처리 및 적재 스크립트 실행
+
+이후 학습: [2026-12-14 Excel ETL 실습](2026-12-14_excel_etl.md)
